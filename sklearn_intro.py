@@ -1,6 +1,6 @@
 import numpy as np
 from sklearn.linear_model import LinearRegression
-
+from sklearn.metrics import mean_absolute_error
 from sklearn.model_selection import train_test_split
 
 X = np.array([[60, 2020], [80, 2027], [30, 2014], [20, 2025], [50, 2026],
@@ -23,3 +23,9 @@ print(y_test)
 
 print(model.predict(X_test))
 print(y_test - model.predict(X_test))
+print(mean_absolute_error(y_train, model.predict(X_train)))
+
+model2 = LinearRegression()
+model2.fit(X_train[:, [0]], y_train)
+
+print(mean_absolute_error(y_test, model2.predict(X_test[:,[0]])))

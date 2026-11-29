@@ -8,22 +8,22 @@ games = np.array([
     [50,15]
 ])
 
-# print(games)
-# print(games.shape)
+print(games)
+print(games.shape)
 
-# print(games[4])
-# print(games[:, 1])
-# selected = names[games[:, 1] > 10]
-# print(selected)
+print(games[4])
+print(games[:, 1])
+selected = names[games[:, 1] > 10]
+print(selected)
 
-# revenues = games[:, 0] * games[:, 1]
-# selected = revenues[games[:, 0] > 40]
-# total = selected.sum()
-# print(total)
+revenues = games[:, 0] * games[:, 1]
+selected = revenues[games[:, 0] > 40]
+total = selected.sum()
+print(total)
 
-# print(games.mean())
-# print(games.mean(axis=0))
-# print(games.sum(axis=0))
-# print(games.mean(axis=1))
-# print(games.sum(axis=1))
+print(games.mean())
+print(games.mean(axis=0))
+print(games.sum(axis=0))
+print(games.mean(axis=1))
+print(games.sum(axis=1))
 print(games.max(axis=0))
