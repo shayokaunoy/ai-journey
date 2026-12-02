@@ -49,3 +49,18 @@ print("Test Rating: ", X_test["rating"].tolist())
 print("Real Answer: ", y_test.tolist())
 print("Model Says: ", prediction)
 print("Accuracy: ", accuracy_score(y_test, prediction))
+
+from sklearn.metrics import confusion_matrix
+
+real_test  = [1, 1, 1, 0, 0, 0, 0, 1, 0, 0]
+model_test = [1, 0, 1, 0, 1, 0, 0, 0, 0, 0]
+
+print("Accuracy:", accuracy_score(real_test, model_test))
+print("Confusion Matrix:")
+print(confusion_matrix(real_test, model_test))
+
+print("My model matrix:\n", confusion_matrix(y_test, prediction))
+#(0,0) = 4
+#(0,1) = 0
+#(1,0) = 0
+#(1,1) = 6
