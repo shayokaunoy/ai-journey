@@ -21,7 +21,9 @@ print("big tree train:", big_tree.score(X_train, y_train))
 print("big tree test:", big_tree.score(X_test, y_test))
 
 
+
 for depth in range(1,11):
-    tree = DecisionTreeClassifier(max_depth=depth, random_state=42)
+    tree = DecisionTreeClassifier(max_depth=depth,random_state=42)
     tree.fit(X_train, y_train)
     print("depth:", depth, "train:", round(tree.score(X_train, y_train),3), "test:", round(tree.score(X_test, y_test),3))
+          
