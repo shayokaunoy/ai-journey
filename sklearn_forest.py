@@ -18,4 +18,7 @@ print("forest Test:", round(forest.score(X_test, y_test),3))
 result = X_test.copy()
 result["real"] = y_test
 result["model"] = forest.predict(X_test)
+result["chance"] = forest.predict_proba(X_test)[:,1]
 print(result.head(10))
+importance = pd.Series(forest.feature_importances_, index=X_train.columns)
+print(importance)
