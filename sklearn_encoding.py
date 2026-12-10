@@ -1,4 +1,6 @@
 import pandas as pd
+pd.set_option("display.max_columns", None)
+from sklearn.tree import export_text
 
 players = pd.DataFrame({
     "kills": [9, 2, 6, 4],
@@ -34,3 +36,6 @@ new_encoded = pd.get_dummies(new_player, columns=["weapon", "map"], dtype=int)
 new_encoded = new_encoded.reindex(columns=encoded.columns, fill_value=0)
 print(new_encoded)
 print("new player:", tree.predict(new_encoded))
+print(export_text(tree, feature_names=list(encoded.columns)))
+
+
