@@ -24,3 +24,8 @@ new_player = pd.DataFrame({"kills": [8], "headshot": [75]})
 print("new player:", pipe.predict(new_player))
 print("cheater chance:", pipe.predict_proba(new_player)[:,1].round(2))
 
+pipe_scores = cross_val_score(pipe, X, y, cv =5)
+print("5 scores:", pipe_scores.round(3))
+print("mean:", pipe_scores.mean().round(3))
+
+
