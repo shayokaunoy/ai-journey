@@ -6,6 +6,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.tree import DecisionTreeClassifier
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.preprocessing import StandardScaler
+from sklearn.model_selection import train_test_split, cross_val_score, GridSearchCV
 
 
 cancer = load_breast_cancer(as_frame=True)
@@ -51,6 +52,16 @@ forest_recall = cross_val_score(forest, X_train, y_train, cv=5, scoring="recall"
 print("logistic recall:", pipe_recall.round(3), pipe_recall.mean().round(3))
 print("tree recall:", tree_recall.round(3), tree_recall.mean().round(3))
 print("forest recall:", forest_recall.round(3), forest_recall.mean().round(3))
+
+settings = {"model__c": [0.01, 0.1, 1, 10, 100]}
+
+grid = GridSearchCV(pipe, settings, cv=5)
+grid.fit(X_train, y_train)
+
+print("best:", grid.best_params_)
+print("best score:", round(grid.best_score_, 3))
+print("all score:", grid.cv_results_["mean_test_score"].round(3))
+
 
 
 
