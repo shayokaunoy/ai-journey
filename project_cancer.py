@@ -1,5 +1,12 @@
 import pandas as pd
 from sklearn.datasets import load_breast_cancer
+from sklearn.model_selection import train_test_split, cross_val_score
+from sklearn.pipeline import Pipeline
+from sklearn.linear_model import LogisticRegression
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.preprocessing import StandardScaler
+
 
 cancer = load_breast_cancer(as_frame=True)
 data = cancer.frame
@@ -16,3 +23,36 @@ y = data["cancer"]
 
 print("X:", X.shape)
 print("y:", y.shape)
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+print("train:", X_train.shape)
+print("test:", X_test.shape)
+
+pipe = Pipeline([
+    ("scaler", StandardScaler()),
+    ("model", LogisticRegression(random_state=42))
+])
+
+tree = DecisionTreeClassifier(random_state=42)
+forest = RandomForestClassifier(n_estimators=100, random_state=42)
+
+pipe_score = cross_val_score(pipe, X_train, y_train, cv=5)
+tree_score = cross_val_score(tree, X_train, y_train, cv=5)
+forest_score = cross_val_score(forest, X_train, y_train, cv=5)
+
+print("logistic:", pipe_score.round(3), pipe_score.mean().round(3))
+print("tree:", tree_score.round(3), tree_score.mean().round(3))
+print("forest:", forest_score.round(3), forest_score.mean().round(3))
+
+pipe_recall = cross_val_score(pipe, X_train, y_train, cv=5, scoring="recall")
+tree_recall = cross_val_score(tree, X_train, y_train, cv=5, scoring="recall")
+forest_recall = cross_val_score(forest, X_train, y_train, cv=5, scoring="recall")
+
+print("logistic recall:", pipe_recall.round(3), pipe_recall.mean().round(3))
+print("tree recall:", tree_recall.round(3), tree_recall.mean().round(3))
+print("forest recall:", forest_recall.round(3), forest_recall.mean().round(3))
+
+
+
+
+
