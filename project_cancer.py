@@ -1,6 +1,6 @@
 import pandas as pd
 from sklearn.datasets import load_breast_cancer
-from sklearn.model_selection import train_test_split, cross_val_score
+from sklearn.model_selection import train_test_split, cross_val_score, cross_val_predict
 from sklearn.pipeline import Pipeline
 from sklearn.linear_model import LogisticRegression
 from sklearn.tree import DecisionTreeClassifier
@@ -8,6 +8,7 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.preprocessing import StandardScaler
 from sklearn.model_selection import train_test_split, cross_val_score, GridSearchCV
 from sklearn.metrics import confusion_matrix, precision_score, recall_score
+import joblib
 
 
 cancer = load_breast_cancer(as_frame=True)
@@ -82,5 +83,21 @@ print(confusion_matrix(y_test, pred_03))
 print("precision:", round(precision_score(y_test, pred_03),3))
 print("recall:", round(recall_score(y_test, pred_03),3))
 
+for t in [0.5, 0.4, 0.3, 0.2, 0.1, 0, 1, 0.05]:
+    pred_t = (chance >= t).astype(int)
+    print("threshold", t)
+    print(confusion_matrix(y_test, pred_t))
 
+train_chance =cross_val_predict(best_model, X_train, y_train, cv=5, method="predict_proba")[:,1]
+
+print("train patients:", len(y_train))
+print("real cancer in train:", y_train.sum())
+
+for t in [0.5, 0.4, 0.3, 0.2, 0.1, 0.05]:
+    pred_train = (train_chance >= t).astype(int)
+    print("train threshold", t)
+    print(confusion_matrix(y_train, pred_train))
+
+joblib.dump(best_model, "cancer_model.joblib")
+print("model saved")
 
