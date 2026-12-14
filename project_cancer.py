@@ -7,6 +7,7 @@ from sklearn.tree import DecisionTreeClassifier
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.preprocessing import StandardScaler
 from sklearn.model_selection import train_test_split, cross_val_score, GridSearchCV
+from sklearn.metrics import confusion_matrix, precision_score, recall_score
 
 
 cancer = load_breast_cancer(as_frame=True)
@@ -63,7 +64,23 @@ print("best score:", round(grid.best_score_, 3))
 print("all score:", grid.cv_results_["mean_test_score"].round(3))
 print("train scores:", grid.cv_results_["mean_train_score"].round(3))
 
+best_model = grid.best_estimator_
+test_pred = best_model.predict(X_test)
 
+print("test score:", round(best_model.score(X_test, y_test),3))
+print("test patients:", len(y_test))
+print("real cancer in test:", y_test.sum())
+print(confusion_matrix(y_test, test_pred))
+print("precision:", round(precision_score(y_test, test_pred),3))
+print("recall:", round(recall_score(y_test, test_pred),3))
+
+chance = best_model.predict_proba(X_test)[:,1]
+pred_03 = (chance >= 0.3).astype(int)
+
+print("treshold 0.3")
+print(confusion_matrix(y_test, pred_03))
+print("precision:", round(precision_score(y_test, pred_03),3))
+print("recall:", round(recall_score(y_test, pred_03),3))
 
 
 
