@@ -43,3 +43,4 @@ print("average:", average)
 
 if average > 7:
     print("Good game")
+
