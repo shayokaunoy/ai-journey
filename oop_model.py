@@ -3,9 +3,9 @@ class PriceModel:
         self.rate = 0
     def fit(self, hours, prices):
         self.rate = sum(prices) / sum(hours)
-    def predict(self, hours):
+    def predict(self, new_hours):
         result = []
-        for h in hours:
+        for h in new_hours:
             result.append(h * self.rate)
         return result
 
