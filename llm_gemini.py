@@ -6,7 +6,6 @@ def ask(question):
     answer = client.models.generate_content(
         model = "gemini-3.5-flash-lite",
         contents = question
-
     )
     return answer.text
 
