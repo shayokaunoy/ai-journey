@@ -21,7 +21,7 @@ label: IDEA"""
 messages = [
     "I was charged twice",
     "The sound stops after 5 minutes",
-    "please add babys and more hot women",
+    "Please add a night mode",
     "I cannot jump after the update",
 ]
 
